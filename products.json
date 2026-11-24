@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "title": "Remera Oversize Void",
+    "price": 32000,
+    "category": "remeras",
+    "image": "assets/img/remera-oversize.jpg",
+    "description": "Remera oversize de algodón pesado, color negro."
+  },
+  {
+    "id": 2,
+    "title": "Hoodie Essential Black",
+    "price": 58000,
+    "category": "hoodies",
+    "image": "assets/img/hoodie-black.jpg",
+    "description": "Hoodie de corte relajado, interior perchado."
+  },
+  {
+    "id": 3,
+    "title": "Cargo Pants Urban",
+    "price": 54000,
+    "category": "cargo",
+    "image": "assets/img/cargo-pants.jpg",
+    "description": "Pantalón cargo con bolsillos laterales."
+  },
+  {
+    "id": 4,
+    "title": "Campera Rompeviento Night",
+    "price": 79000,
+    "category": "camperas",
+    "image": "assets/img/campera-night.jpg",
+    "description": "Campera liviana, resistente al viento."
+  }
+]
