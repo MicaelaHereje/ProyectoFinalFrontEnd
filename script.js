@@ -1,12 +1,14 @@
-//console.log("script.js conectado");
+const CART_KEY = "umbra-cart";
 
-// 1. Buscamos en la página el lugar donde van las tarjetas
 const productsContainer = document.getElementById("productos-container");
+const cartCount = document.getElementById("cart-count");
 
-// 2. Una función chica que convierte 32000 en "$32.000"
+let allProducts = [];
+
 const formatPrice = (price) => `$${price.toLocaleString("es-AR")}`;
 
-// 3. Una función que recibe UN producto y devuelve el HTML de su tarjeta
+// ---------- Productos ----------
+
 function createProductCard({ id, title, price, image }) {
     return `
         <article class="producto">
@@ -20,12 +22,10 @@ function createProductCard({ id, title, price, image }) {
     `;
 }
 
-// 4. Una función que recibe TODOS los productos y los dibuja
 function renderProducts(products) {
     productsContainer.innerHTML = products.map(createProductCard).join("");
 }
 
-// 5. La función principal: pide los datos y los dibuja
 async function loadProducts() {
     productsContainer.textContent = "Cargando productos...";
 
@@ -37,6 +37,7 @@ async function loadProducts() {
         }
 
         const products = await response.json();
+        allProducts = products;
         renderProducts(products);
     } catch (error) {
         console.error("Error al cargar los productos:", error);
@@ -44,5 +45,68 @@ async function loadProducts() {
     }
 }
 
-// 6. Ponemos todo en marcha
+// ---------- Carrito ----------
+
+function getCart() {
+    try {
+        return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveCart(cart) {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
+
+function updateCartCount() {
+    const cart = getCart();
+    let total = 0;
+
+    for (const item of cart) {
+        total += item.quantity;
+    }
+
+    cartCount.textContent = total;
+}
+
+function addToCart(productId) {
+    const product = allProducts.find((p) => p.id === productId);
+
+    if (!product) {
+        return;
+    }
+
+    const cart = getCart();
+    const existing = cart.find((item) => item.id === productId);
+
+    if (existing) {
+        existing.quantity += 1;
+    } else {
+        cart.push({
+            id: product.id,
+            title: product.title,
+            price: product.price,
+            image: product.image,
+            quantity: 1
+        });
+    }
+
+    saveCart(cart);
+    updateCartCount();
+}
+
+productsContainer.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-id]");
+
+    if (!button) {
+        return;
+    }
+
+    addToCart(Number(button.dataset.id));
+});
+
+// ---------- Inicio ----------
+
+updateCartCount();
 loadProducts();
