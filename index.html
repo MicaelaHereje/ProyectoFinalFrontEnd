@@ -37,10 +37,10 @@
                 <i class="fa-regular fa-user" aria-hidden="true"></i>
                 Mi cuenta
             </button>
-            <button type="button" class="btn btn-solid">
+            <button type="button" class="btn btn-solid" id="cart-button">
                 <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
                 Carrito
-                <span id="cart-count" aria-live="polite">0</span>
+            <span id="cart-count" aria-live="polite">0</span>
             </button>
         </div>
 
@@ -140,6 +140,25 @@
         </div>
 
     </footer>
+
+    <dialog id="cart-dialog" class="cart-dialog" aria-labelledby="cart-title">
+        <div class="cart-header">
+            <h2 id="cart-title">Tu carrito</h2>
+            <button type="button" id="cart-close" class="cart-close" aria-label="Cerrar carrito">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+
+            <ul id="cart-items" class="cart-items"></ul>
+            <p id="cart-empty" class="cart-empty">Tu carrito está vacío.</p>
+
+        <div class="cart-footer">
+            <p class="cart-total">Total <strong id="cart-total">$0</strong></p>
+            <p id="cart-message" class="cart-message" role="status"></p>
+            <button type="button" id="cart-checkout" class="btn btn-solid">Simular compra</button>
+            <button type="button" id="cart-clear" class="btn btn-outline">Vaciar carrito</button>
+        </div>
+    </dialog>
 
     <script src="script.js"></script>
     

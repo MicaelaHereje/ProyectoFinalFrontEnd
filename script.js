@@ -2,6 +2,15 @@ const CART_KEY = "umbra-cart";
 
 const productsContainer = document.getElementById("productos-container");
 const cartCount = document.getElementById("cart-count");
+const cartButton = document.getElementById("cart-button");
+const cartDialog = document.getElementById("cart-dialog");
+const cartClose = document.getElementById("cart-close");
+const cartItems = document.getElementById("cart-items");
+const cartEmpty = document.getElementById("cart-empty");
+const cartTotal = document.getElementById("cart-total");
+const cartMessage = document.getElementById("cart-message");
+const checkoutButton = document.getElementById("cart-checkout");
+const clearButton = document.getElementById("cart-clear");
 
 let allProducts = [];
 
@@ -45,7 +54,7 @@ async function loadProducts() {
     }
 }
 
-// ---------- Carrito ----------
+// ---------- Carrito: datos ----------
 
 function getCart() {
     try {
@@ -59,15 +68,25 @@ function saveCart(cart) {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
 }
 
-function updateCartCount() {
-    const cart = getCart();
+function getCartTotal(cart) {
     let total = 0;
 
-    for (const item of cart) {
-        total += item.quantity;
+    for (const { price, quantity } of cart) {
+        total += price * quantity;
     }
 
-    cartCount.textContent = total;
+    return total;
+}
+
+function updateCartCount() {
+    const cart = getCart();
+    let units = 0;
+
+    for (const item of cart) {
+        units += item.quantity;
+    }
+
+    cartCount.textContent = units;
 }
 
 function addToCart(productId) {
@@ -93,8 +112,85 @@ function addToCart(productId) {
     }
 
     saveCart(cart);
-    updateCartCount();
+    refreshCart();
 }
+
+function changeQuantity(productId, change) {
+    const cart = getCart();
+    const item = cart.find((i) => i.id === productId);
+
+    if (!item) {
+        return;
+    }
+
+    item.quantity += change;
+
+    // Si la cantidad llega a 0, el producto sale del carrito
+    const updatedCart = cart.filter((i) => i.quantity > 0);
+
+    saveCart(updatedCart);
+    refreshCart();
+}
+
+function removeFromCart(productId) {
+    const updatedCart = getCart().filter((item) => item.id !== productId);
+
+    saveCart(updatedCart);
+    refreshCart();
+}
+
+function clearCart() {
+    localStorage.removeItem(CART_KEY);
+    refreshCart();
+}
+
+// ---------- Carrito: pantalla ----------
+
+function createCartItem({ id, title, price, image, quantity }) {
+    return `
+        <li class="cart-item">
+            <img src="${image}" alt="" class="cart-item-img">
+            <div class="cart-item-info">
+                <p class="cart-item-title">${title}</p>
+                <p class="cart-item-price">${formatPrice(price)}</p>
+                <div class="cart-item-qty">
+                    <button type="button" data-action="decrease" data-id="${id}"
+                        aria-label="Quitar una unidad de ${title}">-</button>
+                    <span>${quantity}</span>
+                    <button type="button" data-action="increase" data-id="${id}"
+                        aria-label="Agregar una unidad de ${title}">+</button>
+                </div>
+            </div>
+            <div class="cart-item-side">
+                <p>${formatPrice(price * quantity)}</p>
+                <button type="button" data-action="remove" data-id="${id}"
+                    aria-label="Eliminar ${title} del carrito">Eliminar</button>
+            </div>
+        </li>
+    `;
+}
+
+function renderCart() {
+    const cart = getCart();
+    const isEmpty = cart.length === 0;
+
+    cartItems.innerHTML = cart.map(createCartItem).join("");
+    cartTotal.textContent = formatPrice(getCartTotal(cart));
+    cartEmpty.hidden = !isEmpty;
+    checkoutButton.disabled = isEmpty;
+    clearButton.disabled = isEmpty;
+
+    if (!isEmpty) {
+        cartMessage.textContent = "";
+    }
+}
+
+function refreshCart() {
+    updateCartCount();
+    renderCart();
+}
+
+// ---------- Eventos ----------
 
 productsContainer.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-id]");
@@ -106,7 +202,37 @@ productsContainer.addEventListener("click", (event) => {
     addToCart(Number(button.dataset.id));
 });
 
+cartItems.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-action]");
+
+    if (!button) {
+        return;
+    }
+
+    const id = Number(button.dataset.id);
+    const action = button.dataset.action;
+
+    if (action === "increase") {
+        changeQuantity(id, 1);
+    } else if (action === "decrease") {
+        changeQuantity(id, -1);
+    } else if (action === "remove") {
+        removeFromCart(id);
+    }
+});
+
+cartButton.addEventListener("click", () => cartDialog.showModal());
+cartClose.addEventListener("click", () => cartDialog.close());
+clearButton.addEventListener("click", clearCart);
+
+checkoutButton.addEventListener("click", () => {
+    const total = formatPrice(getCartTotal(getCart()));
+
+    clearCart();
+    cartMessage.textContent = `¡Gracias por tu compra! Total: ${total} (compra simulada).`;
+});
+
 // ---------- Inicio ----------
 
-updateCartCount();
+refreshCart();
 loadProducts();
