@@ -232,6 +232,96 @@ checkoutButton.addEventListener("click", () => {
     cartMessage.textContent = `¡Gracias por tu compra! Total: ${total} (compra simulada).`;
 });
 
+// ---------- Formulario de contacto ----------
+
+const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("form-status");
+const submitButton = contactForm.querySelector("button[type='submit']");
+
+const fields = [
+    contactForm.elements.nombre,
+    contactForm.elements.email,
+    contactForm.elements.mensaje
+];
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Cada validador recibe el texto del campo y devuelve el mensaje de error ("" si está bien)
+const validators = {
+    nombre: (value) => {
+        if (value === "") return "Escribí tu nombre.";
+        if (value.length < 2) return "El nombre es muy corto.";
+        return "";
+    },
+    email: (value) => {
+        if (value === "") return "Escribí tu email.";
+        if (!EMAIL_REGEX.test(value)) return "Revisá el email. Ejemplo: nombre@correo.com";
+        return "";
+    },
+    mensaje: (value) => {
+        if (value === "") return "Escribí tu mensaje.";
+        if (value.length < 10) return "El mensaje es muy corto (mínimo 10 caracteres).";
+        return "";
+    }
+};
+
+function validateField(input) {
+    const message = validators[input.name](input.value.trim());
+
+    document.getElementById(`${input.id}-error`).textContent = message;
+    input.setAttribute("aria-invalid", message ? "true" : "false");
+
+    return message === "";
+}
+
+fields.forEach((field) => {
+    // Validamos al salir del campo...
+    field.addEventListener("blur", () => validateField(field));
+
+    // ...y mientras corregís un error, se actualiza solo
+    field.addEventListener("input", () => {
+        if (field.getAttribute("aria-invalid") === "true") {
+            validateField(field);
+        }
+    });
+});
+
+contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    // Validamos los tres campos para mostrar todos los errores juntos
+    const results = fields.map(validateField);
+
+    if (results.includes(false)) {
+        fields[results.indexOf(false)].focus();
+        formStatus.textContent = "";
+        return;
+    }
+
+    submitButton.disabled = true;
+    formStatus.textContent = "Enviando...";
+
+    try {
+        const response = await fetch(contactForm.action, {
+            method: "POST",
+            body: new FormData(contactForm),
+            headers: { Accept: "application/json" }
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+
+        contactForm.reset();
+        formStatus.textContent = "¡Mensaje enviado! Te vamos a responder a la brevedad.";
+    } catch (error) {
+        console.error("Error al enviar el formulario:", error);
+        formStatus.textContent = "No pudimos enviar el mensaje. Probá de nuevo en un momento.";
+    } finally {
+        submitButton.disabled = false;
+    }
+});
+
 // ---------- Inicio ----------
 
 refreshCart();

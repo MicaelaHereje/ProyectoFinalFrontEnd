@@ -27,6 +27,8 @@
   /* Tamaño de fuente y altura de línea */
   --font-size: 1rem;
   --line-height: 1.5;
+
+  --error: #ff6b6b;
 }
 
 * {
@@ -363,6 +365,31 @@ header {
 .seccion-de-contacto textarea:focus {
     outline: none;
     border-color: var(--accent);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.field-error {
+    color: var(--error);
+    font-size: 0.85rem;
+}
+
+.field-error:empty {
+    display: none;
+}
+
+.seccion-de-contacto input[aria-invalid="true"],
+.seccion-de-contacto textarea[aria-invalid="true"] {
+    border-color: var(--error);
+}
+
+.form-status {
+    text-align: center;
+    color: var(--accent);
 }
 
 /* El botón: centrado y más ancho */

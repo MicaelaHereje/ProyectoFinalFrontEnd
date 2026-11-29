@@ -93,17 +93,29 @@
 
         <section class="seccion-de-contacto" id="contacto">
             <h2>Contactanos</h2>
-            <form action="https://formspree.io/f/xgaeoalv" method="POST">
-                <label for="nombre" class="sr-only">Nombre</label>
-                <input type="text" id="nombre" name="nombre" placeholder="Nombre" required>
+            <form id="contact-form" action="https://formspree.io/f/xgaeoalv" method="POST" novalidate>
+                <div class="form-group">
+                    <label for="nombre" class="sr-only">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Nombre" autocomplete="name" required aria-describedby="nombre-error">
+                <p class="field-error" id="nombre-error"></p>
+                </div>
 
-                <label for="email" class="sr-only">Email</label>
-                <input type="email" id="email" name="email" placeholder="Email" required>
+                <div class="form-group">
+                    <label for="email" class="sr-only">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Email" autocomplete="email" required aria-describedby="email-error">
+                    <p class="field-error" id="email-error"></p>
+                </div>
 
-                <label for="mensaje" class="sr-only">Mensaje</label>
-                <textarea id="mensaje" name="mensaje" rows="6" placeholder="Mensaje" required></textarea>
+                <div class="form-group">
+                    <label for="mensaje" class="sr-only">Mensaje</label>
+                    <textarea id="mensaje" name="mensaje" rows="6" placeholder="Mensaje" required aria-describedby="mensaje-error"></textarea>
+                    <p class="field-error" id="mensaje-error"></p>
+                </div>
 
-                <button type="submit" class="btn btn-solid">Enviar</button>
+                    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
+                    <button type="submit" class="btn btn-solid">Enviar</button>
+                    <p id="form-status" class="form-status" role="status"></p>
             </form>
         </section>
 
