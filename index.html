@@ -3,7 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UMBRA - Ropa Urbana</title>
+
+    <title>UMBRA | Ropa urbana para la noche</title>
+    <meta name="description" content="UMBRA es ropa urbana inspirada en la noche: remeras oversize, hoodies, cargo pants y camperas. Mirá la colección y comprá online.">
+    <meta name="theme-color" content="#000000">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="UMBRA | Ropa urbana para la noche">
+    <meta property="og:description" content="Remeras oversize, hoodies, cargo pants y camperas para la ciudad a oscuras.">
+
+    <link rel="icon" href="assets/img/logo.png">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,12 +25,14 @@
 </head>
 
 <body>
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+
     <header>
         <a href="#" class="logo">
             <img src="assets/img/logo.png" alt="UMBRA">
         </a>
         
-        <nav>
+        <nav aria-label="Principal">
             <ul class="nav-links">
                 <li><a href="#new" class="nav-link">New Drop</a></li>
                 <li><a href="#catalogo" class="nav-link">Categorías</a></li>
@@ -46,7 +57,7 @@
 
     </header>
 
-    <main>
+    <main id="contenido">
 
         <section class="hero">
             <div class="hero-text">
@@ -128,14 +139,15 @@
             <a href="#" class="logo">
                 <img src="assets/img/logo.png" alt="UMBRA">
             </a>
-
-        <ul class="nav-links">
-            <li><a href="#new" class="nav-link">New Drop</a></li>
-            <li><a href="#catalogo" class="nav-link">Productos</a></li>
-            <li><a href="#resenas" class="nav-link">Reseñas</a></li>
-            <li><a href="#contacto" class="nav-link">Contacto</a></li>
-        </ul>
-
+       <nav aria-label="Pie de página">
+            <ul class="nav-links">
+                <li><a href="#new" class="nav-link">New Drop</a></li>
+                <li><a href="#catalogo" class="nav-link">Productos</a></li>
+                <li><a href="#resenas" class="nav-link">Reseñas</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            </ul>
+        </nav>
+        
         <div class="inline-group">
             <a href="#" class="nav-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
             <a href="#" class="nav-link" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
